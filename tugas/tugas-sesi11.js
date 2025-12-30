@@ -68,17 +68,17 @@ describe('Google Search Test', function () {
         //Screenshot Halaman Login saat ini
         let screenshot = await driver.takeScreenshot();
         let imgBuffer = Buffer.from(screenshot, "base64");
-        fs.writeFileSync("current.png", imgBuffer);
+        fs.writeFileSync("current-login.png", imgBuffer);
 
         //Mengambil Baseline
-        if (!fs.existsSync("baseline.png")) {
-                fs.copyFileSync("current.png", "baseline.png");
-                console.log("Baseline image saved.");
+        if (!fs.existsSync("baseline-login.png")) {
+                fs.copyFileSync("current-login.png", "baseline-login.png");
+                console.log("Baseline Page Login image saved.");
         }
 
         // Compare baseline.png dan current.png
-        let img1 = PNG.sync.read(fs.readFileSync("baseline.png"));
-        let img2 = PNG.sync.read(fs.readFileSync("current.png"));
+        let img1 = PNG.sync.read(fs.readFileSync("baseline-login.png"));
+        let img2 = PNG.sync.read(fs.readFileSync("current-login.png"));
         let { width, height } = img1;
         let diff = new PNG({ width, height });
         
@@ -86,7 +86,7 @@ describe('Google Search Test', function () {
         let numDiffPixels = pixelmatch(img1.data, img2.data, diff.data, width, height, { threshold: 0.1 });
 
         //Hasil Komparasi
-        fs.writeFileSync("diff.png", PNG.sync.write(diff));
+        fs.writeFileSync("diff-login.png", PNG.sync.write(diff));
 
         //Cek ada berapa Pixel perbedaannya
         if (numDiffPixels > 0) {
@@ -126,17 +126,17 @@ describe('Google Search Test', function () {
         //Screenshot Halaman Login saat ini
         let screenshot = await driver.takeScreenshot();
         let imgBuffer = Buffer.from(screenshot, "base64");
-        fs.writeFileSync("current2.png", imgBuffer);
+        fs.writeFileSync("current-sort.png", imgBuffer);
 
         //Mengambil Baseline
-        if (!fs.existsSync("baseline2.png")) {
-                fs.copyFileSync("current2.png", "baseline2.png");
-                console.log("Baseline image saved.");
+        if (!fs.existsSync("basline-sort.png")) {
+                fs.copyFileSync("current-sort.png", "basline-sort.png");
+                console.log("Baseline Page Sort image saved.");
         }
 
         // Compare baseline.png dan current.png
-        let img1 = PNG.sync.read(fs.readFileSync("baseline2.png"));
-        let img2 = PNG.sync.read(fs.readFileSync("current2.png"));
+        let img1 = PNG.sync.read(fs.readFileSync("basline-sort.png"));
+        let img2 = PNG.sync.read(fs.readFileSync("current-sort.png"));
         let { width, height } = img1;
         let diff = new PNG({ width, height });
         
@@ -144,7 +144,7 @@ describe('Google Search Test', function () {
         let numDiffPixels = pixelmatch(img1.data, img2.data, diff.data, width, height, { threshold: 0.1 });
 
         //Hasil Komparasi
-        fs.writeFileSync("diff2.png", PNG.sync.write(diff));
+        fs.writeFileSync("diff-sort.png", PNG.sync.write(diff));
 
         //Cek ada berapa Pixel perbedaannya
         if (numDiffPixels > 0) {
